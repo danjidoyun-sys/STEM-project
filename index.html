@@ -1,12 +1,156 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>This is my website</title>
+<meta charset="UTF-8">
+<title>STEM Revolution</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* ===== FIRST AI SECTION ===== */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#001f3f,#0a0a2a,#1a0033);
+text-align:center;
+}
+
+.hero h1{
+font-size:120px;
+letter-spacing:10px;
+text-shadow:0 0 20px cyan;
+}
+
+/* ===== REVOLUTION SECTION ===== */
+
+.revolution{
+height:100vh;
+background:#8b0000;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.symbol{
+position:absolute;
+font-size:40px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(110vh);}
+}
+
+/* ===== CHOICE SECTION ===== */
+
+.choices{
+height:100vh;
+background:#111;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:20px;
+}
+
+button{
+padding:15px 40px;
+font-size:20px;
+border:none;
+cursor:pointer;
+background:red;
+color:white;
+border-radius:8px;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff4444;
+}
+
+.info{
+max-width:600px;
+margin-top:20px;
+font-size:18px;
+text-align:center;
+}
+
+</style>
 </head>
+
 <body>
-    <h1>This is my page</h1>
-    <h2>My name is DYK</h2>
-    <p>Why is everyone speaking a different language from Korean?</p>
-    <p>I don't understand.</p>
+
+<!-- AI STEM SECTION -->
+
+<section class="hero">
+<h1>STEM</h1>
+</section>
+
+<!-- REVOLUTION SECTION -->
+
+<section class="revolution">
+
+<h1>Revolution</h1>
+
+<div class="symbol" style="left:10%">☭</div>
+<div class="symbol" style="left:30%">★</div>
+<div class="symbol" style="left:50%">☭</div>
+<div class="symbol" style="left:70%">★</div>
+<div class="symbol" style="left:90%">☭</div>
+
+</section>
+
+<!-- CHOICE SECTION -->
+
+<section class="choices">
+
+<h1>Choose an Ideology</h1>
+
+<button onclick="showInfo('demsoc')">Democratic Socialism</button>
+<button onclick="showInfo('communism')">Communism</button>
+<button onclick="showInfo('socialism')">Socialism</button>
+
+<div class="info" id="infoBox"></div>
+
+</section>
+
+<script>
+
+function showInfo(type){
+
+let text="";
+
+if(type==="demsoc"){
+text="Democratic Socialism supports social ownership and welfare systems while maintaining democratic political institutions.";
+}
+
+if(type==="communism"){
+text="Communism aims for a classless society where the means of production are owned collectively and private property is abolished.";
+}
+
+if(type==="socialism"){
+text="Socialism focuses on public or cooperative ownership of major industries to reduce inequality and improve social welfare.";
+}
+
+document.getElementById("infoBox").innerText=text;
+
+}
+
+</script>
+
 </body>
 </html>
